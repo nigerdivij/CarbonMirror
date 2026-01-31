@@ -1,0 +1,177 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Ocean Deep Theme */
+    --background: 216 69% 7%;
+    --foreground: 210 40% 96%;
+
+    --card: 216 69% 10%;
+    --card-foreground: 210 40% 96%;
+
+    --popover: 216 69% 10%;
+    --popover-foreground: 210 40% 96%;
+
+    --primary: 160 84% 39%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 215 50% 23%;
+    --secondary-foreground: 210 40% 96%;
+
+    --muted: 215 50% 18%;
+    --muted-foreground: 215 20% 55%;
+
+    --accent: 187 94% 43%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84% 51%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 215 30% 18%;
+    --input: 215 30% 18%;
+    --ring: 160 84% 39%;
+
+    --radius: 1rem;
+
+    /* Extended palette */
+    --ocean-deep: 216 69% 7%;
+    --ocean-mid: 216 64% 12%;
+    --ocean-light: 213 52% 24%;
+    
+    --emerald-bright: 160 84% 39%;
+    --emerald-glow: 158 64% 52%;
+    --emerald-dark: 161 94% 30%;
+    
+    --coral-warn: 27 96% 61%;
+    --coral-bright: 24 95% 53%;
+    
+    --crimson: 0 72% 51%;
+    --crimson-bright: 0 84% 60%;
+    
+    --cyan-accent: 187 94% 43%;
+    --violet-accent: 258 90% 66%;
+
+    /* Glass effects */
+    --glass-ultra: 0 0% 100% / 0.03;
+    --glass-border: 0 0% 100% / 0.08;
+    --glass-strong: 0 0% 100% / 0.1;
+
+    /* Gradients */
+    --gradient-emerald: linear-gradient(135deg, hsl(160 84% 39%) 0%, hsl(158 64% 52%) 100%);
+    --gradient-ocean: linear-gradient(135deg, hsl(216 69% 7%) 0%, hsl(213 52% 24%) 100%);
+    --gradient-warn: linear-gradient(135deg, hsl(27 96% 61%) 0%, hsl(38 92% 50%) 100%);
+    --gradient-danger: linear-gradient(135deg, hsl(0 72% 51%) 0%, hsl(0 84% 60%) 100%);
+    --gradient-title: linear-gradient(135deg, #ffffff 0%, hsl(160 84% 39%) 50%, hsl(187 94% 43%) 100%);
+    
+    /* Shadows */
+    --shadow-glow: 0 0 40px hsl(160 84% 39% / 0.3);
+    --shadow-card: 0 20px 60px hsl(0 0% 0% / 0.5);
+  }
+
+  .dark {
+    --background: 216 69% 7%;
+    --foreground: 210 40% 96%;
+    --card: 216 69% 10%;
+    --card-foreground: 210 40% 96%;
+    --popover: 216 69% 10%;
+    --popover-foreground: 210 40% 96%;
+    --primary: 160 84% 39%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 215 50% 23%;
+    --secondary-foreground: 210 40% 96%;
+    --muted: 215 50% 18%;
+    --muted-foreground: 215 20% 55%;
+    --accent: 187 94% 43%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 84% 51%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 215 30% 18%;
+    --input: 215 30% 18%;
+    --ring: 160 84% 39%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Sora', sans-serif;
+  }
+}
+
+@layer utilities {
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+  
+  .text-gradient {
+    background: var(--gradient-title);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .glass-panel {
+    background: hsl(var(--glass-ultra));
+    backdrop-filter: blur(30px) saturate(180%);
+    border: 1px solid hsl(var(--glass-border));
+  }
+
+  .glass-strong {
+    background: hsl(var(--glass-strong));
+    backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid hsl(var(--glass-border));
+  }
+
+  .glow-emerald {
+    box-shadow: 0 0 40px hsl(var(--emerald-bright) / 0.3);
+  }
+
+  .animate-pulse-slow {
+    animation: pulse-slow 3s ease-in-out infinite;
+  }
+
+  @keyframes pulse-slow {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.2); }
+  }
+
+  @keyframes badge-pulse {
+    0%, 100% { box-shadow: 0 0 10px hsl(var(--emerald-bright) / 0.3); }
+    50% { box-shadow: 0 0 20px hsl(var(--emerald-bright) / 0.5); }
+  }
+
+  .animate-badge-pulse {
+    animation: badge-pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes bg-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.8; }
+  }
+
+  .animate-bg-pulse {
+    animation: bg-pulse 20s ease-in-out infinite;
+  }
+
+  @keyframes bounce-subtle {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+    60% { transform: translateY(-5px); }
+  }
+
+  .animate-bounce-subtle {
+    animation: bounce-subtle 2s infinite;
+  }
+}
